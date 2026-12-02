@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Sundram 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#ffe3ef;--bg2:#e9d8ff;--card:rgba(255,255,255,.78);--text:#4a2142;--accent:#ff4f8b;--accent2:#8b5cf6;--shadow:rgba(139,92,246,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0f26;--bg2:#1c1240;--card:rgba(40,22,58,.8);--text:#ffe9f4;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg1:#2a0f26;--bg2:#1c1240;--card:rgba(40,22,58,.8);--text:#ffe9f4;--shadow:rgba(0,0,0,.5)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Poppins",system-ui,sans-serif;color:var(--text);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{position:relative;z-index:2;width:min(92vw,460px);padding:34px 24px;border-radius:28px;background:var(--card);backdrop-filter:blur(10px);box-shadow:0 20px 50px var(--shadow);text-align:center;animation:pop .6s ease}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+h1,h2{font-family:"Pacifico",cursive;font-weight:400;margin:0 0 12px;color:var(--accent);line-height:1.3}
+h1{font-size:2.3rem}h2{font-size:1.7rem}
+p{line-height:1.7;margin:10px 0}
+.emoji{font-size:3.4rem;margin-bottom:6px}
+.btns{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:26px;min-height:70px}
+button{font:600 1.05rem "Poppins",sans-serif;border:0;border-radius:999px;padding:13px 30px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px var(--shadow);transition:transform .2s}
+button.no{background:#9aa0b4;box-shadow:none}
+#yes{transition:transform .25s}
+.hidden{display:none}
+.stats{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.stat{flex:1;padding:12px 6px;border-radius:16px;background:rgba(255,79,139,.12)}
+.stat b{display:block;font-size:1.5rem;color:var(--accent)}
+.stat span{font-size:.75rem}
+.sign{font-family:"Pacifico",cursive;color:var(--accent2);font-size:1.3rem;margin-top:14px}
+.float{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+canvas{position:fixed;inset:0;z-index:3;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<main class="card" id="card"></main>
+<script>
+var FROM = "Your Friend"; // ← put your name here
+var steps = [
+  {e:"🎂", t:"Hey Sundram!", q:"I made something special for you today. Are you ready for a little surprise?", no:["Not yet 🙈","Nope 😜","Try again!","Too slow 😂"]},
+  {e:"🥺", t:"Okay, one honest question…", q:"Do you like me as your friend?", no:["Think again 😏","Wrong button!","Can’t catch me 🏃","Just say yes 💖"]},
+  {e:"😍", t:"Be honest now…", q:"Do you love me?", no:["Wrong answer 🙅","Oops, missed!","Not today 😜","Click Yes 💕"]},
+  {e:"💖", t:"Last one, I promise!", q:"Will you stay my forever bestie?", no:["Nice try 😎","Not allowed 🚫","Still no 😆","Click Yes 🥹"]}
+];
+var i = 0, card = document.getElementById("card");
+
+function render(){
+  var s = steps[i];
+  card.innerHTML = '<div class="emoji">'+s.e+'</div><h2>'+s.t+'</h2><p>'+s.q+'</p>'+
+    '<div class="btns"><button id="yes">Yes 💕</button><button id="no" class="no">No</button></div>';
+  var yes = document.getElementById("yes"), no = document.getElementById("no"), n = 0, scale = 1;
+  function dodge(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    n++;
+    no.textContent = s.no[n % s.no.length];
+    no.style.position = "fixed";
+    var w = no.offsetWidth, h = no.offsetHeight, yr = yes.getBoundingClientRect(), x, y, t = 0;
+    do{
+      x = 10 + Math.random()*(window.innerWidth - w - 20);
+      y = 10 + Math.random()*(window.innerHeight - h - 20);
+      t++;
+    }while(t < 30 && x < yr.right+20 && x+w > yr.left-20 && y < yr.bottom+20 && y+h > yr.top-20);
+    no.style.left = x+"px"; no.style.top = y+"px"; no.style.zIndex = 10;
+    scale = Math.min(scale+.12, 1.9);
+    yes.style.transform = "scale("+scale+")";
+  }
+  ["pointerenter","pointerdown","touchstart","mousedown","click","focus"].forEach(function(ev){
+    no.addEventListener(ev, dodge, {passive:false});
+  });
+  yes.addEventListener("click", function(){ i++; i < steps.length ? render() : finale(); });
+}
+
+function finale(){
+  card.innerHTML =
+    '<div class="emoji">🎉🎂🎈</div><h1>Happy Birthday, Sundram!</h1>'+
+    '<div class="stats"><div class="stat"><b>1</b><span>month of friendship</span></div>'+
+    '<div class="stat"><b>100++</b><span>smiles</span></div>'+
+    '<div class="stat"><b>Lots</b><span>of memories</span></div></div>'+
+    '<p>For one beautiful month you’ve been my laughter, my comfort and my favourite person to talk to. Thank you for every memory, every inside joke and every time you stood by me.</p>'+
+    '<p>May this year bring you endless happiness, big dreams coming true, and everything your heart wishes for. You deserve all the love in the world. 💖</p>'+
+    '<p><b>Here’s to many more months of us!</b> ✨</p>'+
+    '<div class="sign">With love, '+FROM+'</div>'+
+    '<div class="btns"><button id="again">Play again 🔁</button></div>';
+  document.getElementById("again").onclick = function(){ i = 0; render(); };
+  confetti();
+}
+
+function floaters(){
+  var set = ["💖","🎈","✨","🌸","💕","🎀"];
+  setInterval(function(){
+    var f = document.createElement("div");
+    f.className = "float";
+    f.textContent = set[Math.floor(Math.random()*set.length)];
+    f.style.left = Math.random()*100+"vw";
+    f.style.fontSize = (18+Math.random()*22)+"px";
+    f.style.animationDuration = (6+Math.random()*6)+"s";
+    document.body.appendChild(f);
+    setTimeout(function(){f.remove();}, 12000);
+  }, 450);
+}
+
+function confetti(){
+  var cv = document.getElementById("cv"), c = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  var cols = ["#ff4f8b","#8b5cf6","#ffd166","#06d6a0","#4cc9f0"];
+  var ps = [];
+  for(var k=0;k<160;k++) ps.push({x:Math.random()*cv.width,y:-Math.random()*cv.height,r:4+Math.random()*6,c:cols[k%cols.length],v:2+Math.random()*3,s:Math.random()*2-1});
+  var frames = 0;
+  (function draw(){
+    c.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(function(p){p.y+=p.v;p.x+=p.s;c.fillStyle=p.c;c.fillRect(p.x,p.y,p.r,p.r*1.6);});
+    if(++frames < 420) requestAnimationFrame(draw); else c.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+floaters();
+render();
+</script>
+</body>
+</html>
